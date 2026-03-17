@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manohar Prasad — Trilingual Story Writer | English · Hindi · Telugu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #0e0c0a; color: #f0ebe3; min-height: 100vh; overflow-x: hidden; }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 2rem; position: relative; background: #0e0c0a; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, #2a1f0e 0%, transparent 70%); pointer-events: none; }
+
+  .lang-pills { display: flex; gap: 10px; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center; }
+  .pill { padding: 6px 18px; border: 1px solid #8b6914; border-radius: 100px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: #c9a84c; text-transform: uppercase; }
+
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6rem); line-height: 1.05; text-align: center; margin-bottom: 1.5rem; max-width: 800px; }
+  .hero-title em { font-style: italic; color: #c9a84c; }
+  .hero-sub { font-size: 1.1rem; font-weight: 300; color: #9e9488; text-align: center; max-width: 520px; line-height: 1.8; margin-bottom: 3rem; }
+
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { padding: 14px 36px; background: #c9a84c; color: #0e0c0a; border: none; border-radius: 100px; font-size: 14px; font-weight: 500; cursor: pointer; letter-spacing: 0.04em; transition: transform 0.2s, background 0.2s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: #e0be6a; transform: translateY(-2px); }
+  .btn-outline { padding: 14px 36px; background: transparent; color: #f0ebe3; border: 1px solid #3a3228; border-radius: 100px; font-size: 14px; font-weight: 400; cursor: pointer; letter-spacing: 0.04em; transition: border-color 0.2s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: #8b6914; }
+
+  .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: #5a5048; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .scroll-dot { width: 1px; height: 48px; background: linear-gradient(to bottom, #8b6914, transparent); }
+
+  .section-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #c9a84c; margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; margin-bottom: 1rem; }
+  .divider { width: 60px; height: 1px; background: #8b6914; margin: 2rem 0; }
+
+  .what-i-do { background: #130f0a; padding: 6rem 2rem; }
+  .what-inner { max-width: 1100px; margin: 0 auto; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5px; margin-top: 4rem; background: #2a2118; }
+  .service-card { background: #130f0a; padding: 2.5rem; position: relative; overflow: hidden; transition: background 0.3s; }
+  .service-card:hover { background: #1a1208; }
+  .service-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, #c9a84c, transparent); opacity: 0; transition: opacity 0.3s; }
+  .service-card:hover::after { opacity: 1; }
+  .service-lang { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #c9a84c; margin-bottom: 1.5rem; }
+  .service-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1rem; line-height: 1.2; }
+  .service-desc { font-size: 14px; font-weight: 300; color: #7a7068; line-height: 1.9; margin-bottom: 2rem; }
+  .service-list { list-style: none; }
+  .service-list li { font-size: 13px; color: #9e9488; padding: 6px 0; border-bottom: 1px solid #1f1a12; display: flex; align-items: center; gap: 10px; }
+  .service-list li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: #c9a84c; flex-shrink: 0; }
+
+  .skills-section { padding: 6rem 2rem; background: #0e0c0a; }
+  .skills-inner { max-width: 1100px; margin: 0 auto; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 4rem; }
+  .skill-card { border: 1px solid #2a2118; padding: 2rem; position: relative; transition: border-color 0.3s; }
+  .skill-card:hover { border-color: #8b6914; }
+  .skill-card::before { content: ''; position: absolute; top: -1px; left: 2rem; width: 40px; height: 2px; background: #c9a84c; }
+  .skill-icon { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #c9a84c; margin-bottom: 1.2rem; }
+  .skill-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; }
+  .skill-badge { display: inline-block; padding: 3px 12px; border: 1px solid #8b6914; color: #c9a84c; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+  .skill-desc { font-size: 13px; font-weight: 300; color: #5a5048; line-height: 1.9; }
+  .skills-bar-section { margin-top: 5rem; }
+  .skills-bar-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 2.5rem; }
+  .skill-bar-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .skill-bar-label { font-size: 13px; color: #9e9488; min-width: 200px; }
+  .skill-bar-track { flex: 1; height: 2px; background: #1f1a12; }
+  .skill-bar-fill { height: 100%; background: linear-gradient(to right, #c9a84c, #8b6914); width: 0; transition: width 1.2s ease; }
+  .skill-bar-pct { font-size: 12px; color: #c9a84c; min-width: 35px; text-align: right; }
+
+  .stories-section { padding: 6rem 2rem; }
+  .stories-inner { max-width: 1100px; margin: 0 auto; }
+  .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 4rem; }
+  .story-card { border: 1px solid #2a2118; padding: 2.5rem; cursor: pointer; transition: border-color 0.3s; }
+  .story-card:hover { border-color: #8b6914; }
+  .story-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .story-genre { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #c9a84c; }
+  .story-lang-badge { font-size: 11px; padding: 3px 10px; border: 1px solid #3a3228; color: #7a7068; }
+  .story-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1rem; line-height: 1.3; }
+  .story-excerpt { font-size: 13px; font-weight: 300; color: #7a7068; line-height: 1.9; }
+  .story-read { margin-top: 1.5rem; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #c9a84c; }
+  .story-read::after { content: ' →'; }
+
+  .pricing-section { background: #130f0a; padding: 6rem 2rem; }
+  .pricing-inner { max-width: 900px; margin: 0 auto; }
+  .pricing-table { margin-top: 4rem; border: 1px solid #2a2118; }
+  .pricing-header { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; background: #1a1208; padding: 1rem 2rem; border-bottom: 1px solid #2a2118; }
+  .pricing-header span { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #7a7068; text-align: center; }
+  .pricing-header span:first-child { text-align: left; }
+  .pricing-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 1.5rem 2rem; border-bottom: 1px solid #1f1a12; align-items: center; transition: background 0.2s; }
+  .pricing-row:hover { background: #1a1208; }
+  .pricing-row:last-child { border-bottom: none; }
+  .price-feature { font-size: 14px; }
+  .price-feature small { display: block; font-size: 12px; color: #5a5048; margin-top: 2px; }
+  .price-cell { text-align: center; font-size: 13px; color: #9e9488; }
+  .price-cell.highlight { color: #c9a84c; font-weight: 500; }
+  .check { color: #c9a84c; }
+  .cross { color: #3a3228; }
+
+  .why-section { padding: 6rem 2rem; }
+  .why-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .why-list { margin-top: 2.5rem; }
+  .why-item { display: flex; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid #1f1a12; }
+  .why-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #2a2118; font-weight: 700; line-height: 1; flex-shrink: 0; }
+  .why-item-content h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .why-item-content p { font-size: 13px; color: #5a5048; line-height: 1.8; font-weight: 300; }
+  .why-stats { display: flex; flex-direction: column; gap: 1.5px; background: #2a2118; }
+  .stat-block { background: #0e0c0a; padding: 2.5rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: #c9a84c; line-height: 1; }
+  .stat-label { font-size: 13px; color: #5a5048; margin-top: 0.5rem; font-weight: 300; }
+
+  .cta-section { padding: 8rem 2rem; text-align: center; background: radial-gradient(ellipse 60% 80% at 50% 50%, #1e1508 0%, #0e0c0a 70%); }
+  .cta-section .section-title { font-size: clamp(2.5rem, 6vw, 5rem); max-width: 700px; margin: 0 auto 2rem; }
+
+  .footer { border-top: 1px solid #1f1a12; padding: 2rem; text-align: center; }
+  .footer p { font-size: 12px; color: #3a3228; letter-spacing: 0.05em; }
+
+  @media (max-width: 768px) {
+    .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .pricing-header, .pricing-row { grid-template-columns: 2fr 1fr 1fr; }
+    .pricing-header span:nth-child(3), .pricing-row .price-cell:nth-child(3) { display: none; }
+    .skill-bar-label { min-width: 130px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="lang-pills">
+    <span class="pill">English</span>
+    <span class="pill">हिंदी</span>
+    <span class="pill">తెలుగు</span>
+  </div>
+  <h1 class="hero-title">Stories that live<br>in <em>three worlds</em></h1>
+  <p class="hero-sub">I write fiction that crosses language and culture — love, loss, longing and triumph, told in the voice your readers actually feel.</p>
+  <div class="cta-row">
+    <a href="https://www.fiverr.com/manohar_stories" target="_blank" class="btn-primary">Order on Fiverr</a>
+    <a href="#skills" class="btn-outline">My Skills</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    scroll
+  </div>
+</div>
+
+<div class="what-i-do">
+  <div class="what-inner">
+    <p class="section-label">What I offer</p>
+    <h2 class="section-title">Three languages.<br>One storyteller.</h2>
+    <div class="divider"></div>
+    <div class="services-grid">
+      <div class="service-card">
+        <p class="service-lang">English</p>
+        <h3 class="service-title">Fiction Stories</h3>
+        <p class="service-desc">Clean, powerful English narratives that travel globally — written to be felt, not just read.</p>
+        <ul class="service-list">
+          <li>Love and romance stories</li>
+          <li>Thriller and mystery</li>
+          <li>Science fiction and fantasy</li>
+          <li>Motivational fiction</li>
+          <li>YouTube scripts</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <p class="service-lang">हिंदी — Hindi</p>
+        <h3 class="service-title">दिल छू लेने वाली कहानियाँ</h3>
+        <p class="service-desc">Pure Hindi stories rooted in real Indian emotions — the kind that travel from the page straight to the heart.</p>
+        <ul class="service-list">
+          <li>Romantic Hindi kahaniyaan</li>
+          <li>Motivational stories</li>
+          <li>Brand story writing</li>
+          <li>Family drama fiction</li>
+          <li>Short story collections</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <p class="service-lang">తెలుగు — Telugu</p>
+        <h3 class="service-title">మనసు తాకే కథలు</h3>
+        <p class="service-desc">Telugu stories that carry the warmth of our culture — written for readers who feel everything deeply.</p>
+        <ul class="service-list">
+          <li>Telugu love stories</li>
+          <li>Inspirational fiction</li>
+          <li>Village life narratives</li>
+          <li>Ghost writing services</li>
+          <li>Script writing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="skills-section" id="skills">
+  <div class="skills-inner">
+    <p class="section-label">Skills and expertise</p>
+    <h2 class="section-title">What I bring<br>to every story</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <p class="skill-icon">Core skill</p>
+        <h3 class="skill-name">Creative Writing</h3>
+        <span class="skill-badge">Pro level</span>
+        <p class="skill-desc">The foundation of everything I do. I craft original, imaginative content that goes beyond generic storytelling — every piece has a unique voice, a clear emotion and a purpose that connects with the reader.</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-icon">Core skill</p>
+        <h3 class="skill-name">Fiction Ghostwriting</h3>
+        <span class="skill-badge">Pro level</span>
+        <p class="skill-desc">Your idea, your name — my words. I write fiction stories completely on your behalf with 100% confidentiality. Whether it is a short story or a full narrative, I deliver it as if you wrote it yourself.</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-icon">Language skill</p>
+        <h3 class="skill-name">Hindi Writing</h3>
+        <span class="skill-badge">Pro level</span>
+        <p class="skill-desc">Pure, natural Hindi that feels alive — not translated, not stiff. I write kahaniyaan that resonate deeply with Hindi-speaking audiences across India and the diaspora worldwide.</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-icon">Language skill</p>
+        <h3 class="skill-name">English Translation</h3>
+        <span class="skill-badge">Pro level</span>
+        <p class="skill-desc">I translate stories between English, Hindi and Telugu while preserving the original tone, emotion and cultural nuance — not just the words, but the feeling behind them.</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-icon">Specialist skill</p>
+        <h3 class="skill-name">Brand Story Writing</h3>
+        <span class="skill-badge">Pro level</span>
+        <p class="skill-desc">Every brand has a story worth telling. I craft compelling origin stories, about-us narratives and brand content in all three languages that make customers feel connected and loyal.</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-icon">Genre skill</p>
+        <h3 class="skill-name">Science Fiction and Fantasy</h3>
+        <span class="skill-badge">Pro level</span>
+        <p class="skill-desc">World-building, imagination and wonder — I write science fiction and fantasy stories that transport readers to entirely different realities while keeping human emotion at the centre of every plot.</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-icon">Communication skill</p>
+        <h3 class="skill-name">English Conversation</h3>
+        <span class="skill-badge">Pro level</span>
+        <p class="skill-desc">Fluent, natural English communication throughout every project. Clear updates, quick responses and a collaborative process that makes working together smooth and enjoyable from start to finish.</p>
+      </div>
+      <div class="skill-card">
+        <p class="skill-icon">Support skill</p>
+        <h3 class="skill-name">English Typing and Formatting</h3>
+        <span class="skill-badge">Pro level</span>
+        <p class="skill-desc">Every story I deliver is properly formatted, clean and ready to use. Professional presentation with correct punctuation, paragraph structure and document formatting every time.</p>
+      </div>
+    </div>
+    <div class="skills-bar-section">
+      <h3 class="skills-bar-title">Skill proficiency</h3>
+      <div class="skill-bar-row"><span class="skill-bar-label">Creative writing</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div><span class="skill-bar-pct">95%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">Fiction ghostwriting</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div><span class="skill-bar-pct">92%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">Hindi writing</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div><span class="skill-bar-pct">90%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">Brand story writing</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div><span class="skill-bar-pct">88%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">English translation</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div><span class="skill-bar-pct">85%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">Sci-fi and fantasy writing</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div><span class="skill-bar-pct">85%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">English conversation</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div><span class="skill-bar-pct">95%</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="stories-section">
+  <div class="stories-inner">
+    <p class="section-label">Sample work</p>
+    <h2 class="section-title">Stories from<br>the portfolio</h2>
+    <div class="divider"></div>
+    <div class="story-grid">
+      <div class="story-card">
+        <div class="story-meta"><span class="story-genre">Romance</span><span class="story-lang-badge">English</span></div>
+        <h3 class="story-title">The Last Train to Somewhere</h3>
+        <p class="story-excerpt">She sat across from him for four hours and never said a word. But by the time the train pulled in, he knew — some silences carry more than any conversation ever could.</p>
+        <div class="story-read">Read story</div>
+      </div>
+      <div class="story-card">
+        <div class="story-meta"><span class="story-genre">Motivational</span><span class="story-lang-badge">हिंदी</span></div>
+        <h3 class="story-title">एक सपने की कीमत</h3>
+        <p class="story-excerpt">रमेश के पास सब कुछ था — सिवाय उस एक चीज़ के जो उसे चाहिए थी। लेकिन कभी-कभी सबसे बड़ी ताकत वहीं से आती है जहाँ कुछ नहीं होता।</p>
+        <div class="story-read">Read story</div>
+      </div>
+      <div class="story-card">
+        <div class="story-meta"><span class="story-genre">Sci-Fi Fantasy</span><span class="story-lang-badge">English</span></div>
+        <h3 class="story-title">The Letter Unsigned</h3>
+        <p class="story-excerpt">It arrived on a Tuesday. No return address. No name. Just eleven words that would unravel everything he thought he knew about his own past.</p>
+        <div class="story-read">Read story</div>
+      </div>
+      <div class="story-card">
+        <div class="story-meta"><span class="story-genre">Emotional</span><span class="story-lang-badge">తెలుగు</span></div>
+        <h3 class="story-title">అమ్మ చేతి వంట</h3>
+        <p class="story-excerpt">ఆ పాత ఇంటికి తిరిగి వెళ్ళినప్పుడు, అతనికి అర్థమైంది — కొన్ని జ్ఞాపకాలు మనసులో ఉండవు, అవి వాసనలో బతుకుతాయి.</p>
+        <div class="story-read">Read story</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pricing-section">
+  <div class="pricing-inner">
+    <p class="section-label">Packages</p>
+    <h2 class="section-title">Simple, honest pricing</h2>
+    <div class="divider"></div>
+    <div class="pricing-table">
+      <div class="pricing-header">
+        <span>What you get</span><span>Starter $5</span><span>Standard $15</span><span>Premium $30</span>
+      </div>
+      <div class="pricing-row"><div class="price-feature">Story length<small>Word count delivered</small></div><div class="price-cell">500 words</div><div class="price-cell">1,500 words</div><div class="price-cell highlight">3,000 words</div></div>
+      <div class="pricing-row"><div class="price-feature">Language choice<small>English, Hindi or Telugu</small></div><div class="price-cell"><span class="check">✓</span></div><div class="price-cell"><span class="check">✓</span></div><div class="price-cell"><span class="check">✓</span></div></div>
+      <div class="pricing-row"><div class="price-feature">Brand story writing<small>For businesses and creators</small></div><div class="price-cell"><span class="cross">—</span></div><div class="price-cell"><span class="check">✓</span></div><div class="price-cell"><span class="check">✓</span></div></div>
+      <div class="pricing-row"><div class="price-feature">Ghostwriting<small>Your name on my words</small></div><div class="price-cell"><span class="cross">—</span></div><div class="price-cell"><span class="check">✓</span></div><div class="price-cell"><span class="check">✓</span></div></div>
+      <div class="pricing-row"><div class="price-feature">Sci-fi or fantasy genre<small>Full world building included</small></div><div class="price-cell"><span class="cross">—</span></div><div class="price-cell"><span class="cross">—</span></div><div class="price-cell"><span class="check">✓</span></div></div>
+      <div class="pricing-row"><div class="price-feature">Delivery time</div><div class="price-cell">3 days</div><div class="price-cell">2 days</div><div class="price-cell highlight">1 day</div></div>
+      <div class="pricing-row"><div class="price-feature">Revisions</div><div class="price-cell">1</div><div class="price-cell">3</div><div class="price-cell highlight">Unlimited</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="why-section">
+  <div class="why-inner">
+    <div class="why-text">
+      <p class="section-label">Why choose me</p>
+      <h2 class="section-title">Not just a writer.<br>A storyteller.</h2>
+      <div class="divider"></div>
+      <div class="why-list">
+        <div class="why-item"><span class="why-num">01</span><div class="why-item-content"><h4>7 professional skills — one seller</h4><p>Creative writing, ghostwriting, brand stories, translation, Hindi, English and sci-fi fantasy — all under one roof.</p></div></div>
+        <div class="why-item"><span class="why-num">02</span><div class="why-item-content"><h4>Three languages, one voice</h4><p>Most writers offer one language. I offer English, Hindi and Telugu with the same emotional depth in all of them.</p></div></div>
+        <div class="why-item"><span class="why-num">03</span><div class="why-item-content"><h4>Ghost writing with full confidentiality</h4><p>Your idea stays yours. I write, you own it completely — no credit claimed, total privacy guaranteed on every order.</p></div></div>
+        <div class="why-item"><span class="why-num">04</span><div class="why-item-content"><h4>Revisions until you are 100% happy</h4><p>I do not close an order until the story feels exactly right to you. Your satisfaction is the only finish line I care about.</p></div></div>
+      </div>
+    </div>
+    <div class="why-stats">
+      <div class="stat-block"><div class="stat-num">7</div><div class="stat-label">Pro-level skills offered</div></div>
+      <div class="stat-block"><div class="stat-num">3</div><div class="stat-label">Languages — English, Hindi, Telugu</div></div>
+      <div class="stat-block"><div class="stat-num">24h</div><div class="stat-label">Fastest delivery available</div></div>
+      <div class="stat-block"><div class="stat-num">100%</div><div class="stat-label">Original, never copied content</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <p class="section-label">Ready to start?</p>
+  <h2 class="section-title">Your story is<br><em>waiting to be told</em></h2>
+  <p class="hero-sub" style="max-width:520px;margin:0 auto 3rem;font-size:1.1rem;font-weight:300;color:#9e9488;line-height:1.8;">Send me your idea — even just a feeling, a character, or a single line — and I will build something around it that lasts.</p>
+  <div class="cta-row">
+    <a href="https://www.fiverr.com/manohar_stories" target="_blank" class="btn-primary">Order on Fiverr</a>
+    <a href="https://www.fiverr.com/manohar_stories" target="_blank" class="btn-outline">Send a message</a>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Manohar Prasad &nbsp;·&nbsp; @manohar_stories on Fiverr &nbsp;·&nbsp; Creative Writing · Brand Stories · Ghost Writing · Hindi · Telugu · English · Sci-Fi Fantasy</p>
+</div>
+
+<script>
+  const fills = document.querySelectorAll('.skill-bar-fill');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width + '%';
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(f => observer.observe(f));
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
